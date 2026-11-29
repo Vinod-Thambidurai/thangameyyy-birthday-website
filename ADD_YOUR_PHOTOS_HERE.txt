@@ -1,0 +1,7 @@
+Add your four photos to this folder and name them exactly:
+photo1.jpg
+photo2.jpg
+photo3.jpg
+photo4.jpg
+
+The birthday page will show them in the memories gallery.
