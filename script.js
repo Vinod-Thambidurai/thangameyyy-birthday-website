@@ -8,9 +8,26 @@ const wishMessage = document.getElementById('wishMessage');
 const musicButton = document.getElementById('musicButton');
 const audio = document.getElementById('birthdayAudio');
 
-openButton.addEventListener('click', () => {
+// Start Dharkhast at 00:50 when she opens her surprise.
+openButton.addEventListener('click', async () => {
   document.getElementById('message').scrollIntoView({ behavior: 'smooth' });
   makeHearts(26);
+
+  try {
+    if (audio.paused) {
+      audio.currentTime = 50;
+      audio.volume = 0.75;
+      await audio.play();
+      musicButton.textContent = 'Ⅱ';
+      musicButton.setAttribute('aria-label', 'Pause birthday music');
+      musicButton.title = 'Pause birthday music';
+    }
+  } catch (error) {
+    musicButton.textContent = '♫';
+    musicButton.setAttribute('aria-label', 'Play birthday music');
+    musicButton.title = 'Upload music.mp3 beside index.html to enable music';
+    console.error('Birthday music could not start. Check that music.mp3 exists beside index.html.', error);
+  }
 });
 
 candleButton.addEventListener('click', () => {
@@ -59,17 +76,20 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach((section) => section.classList.add('visible'));
 }
 
-// Browsers require a user click before playing audio. Add your own music.mp3 beside index.html.
+// Floating music button pauses and resumes the birthday song.
 musicButton.addEventListener('click', async () => {
   try {
     if (audio.paused) {
+      if (audio.currentTime < 50) audio.currentTime = 50;
       await audio.play();
       musicButton.textContent = 'Ⅱ';
       musicButton.setAttribute('aria-label', 'Pause birthday music');
+      musicButton.title = 'Pause birthday music';
     } else {
       audio.pause();
       musicButton.textContent = '♫';
       musicButton.setAttribute('aria-label', 'Play birthday music');
+      musicButton.title = 'Play birthday music';
     }
   } catch (error) {
     alert('Add a file named music.mp3 beside index.html, then tap the music button again.');
